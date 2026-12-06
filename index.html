@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbearia do João</title>
+  <style>
+    :root { --fundo:#0a0f1c; --painel:#121a2e; --borda:#24304d; --ouro:#e8a317; --laranja:#e07b00; --texto:#e8edf5; --suave:#9aa7bf; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+    .topo{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--borda);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
+    .logo{font-family:Georgia,serif;font-weight:bold;letter-spacing:2px;color:var(--ouro);text-decoration:none;font-size:1.2rem}
+    .topo nav a{color:var(--suave);text-decoration:none;font-size:.8rem;font-weight:bold;text-transform:uppercase;margin-left:14px}
+    .topo nav a.destaque{background:var(--laranja);color:#fff;padding:8px 14px;border-radius:5px}
+    @media(max-width:700px){.topo nav a.menu{display:none}}
+    .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 20px;background:linear-gradient(#0f1830,#0a0f1c)}
+    .hero h1{font-family:Georgia,serif;font-size:clamp(2.2rem,9vw,5rem);letter-spacing:.06em;color:var(--ouro);margin:0}
+    .hero p{color:var(--suave);margin:10px 0 0}
+    .botoes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+    .botao{background:var(--laranja);color:#fff;border:0;padding:12px 22px;border-radius:6px;font-weight:bold;font-size:1rem;cursor:pointer;text-decoration:none}
+    .botao.claro{background:transparent;border:1px solid var(--ouro);color:var(--ouro)}
+    .secao{padding:26px 20px}.conteudo{max-width:1100px;margin:0 auto}
+    h2{text-align:center;font-family:Georgia,serif;font-size:2rem;margin:0 0 20px;color:var(--ouro)}
+    .catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+    .card{background:var(--painel);border:2px solid var(--borda);border-radius:10px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+    .card.ativo{border-color:var(--ouro)}.foto{height:170px;background:#1b2744 center/cover no-repeat}
+    .info{padding:14px;text-align:center;display:flex;flex-direction:column;flex:1}
+    .info b{display:block;margin-bottom:4px;font-size:.95rem}.info small{display:block;color:var(--suave);min-height:34px;font-size:.82rem}
+    .preco{display:block;margin:auto 0 10px;padding-top:8px;font-weight:bold;color:var(--ouro);font-size:1.15rem}
+    .sel{align-self:center;background:var(--borda);color:var(--texto);border:0;border-radius:5px;padding:9px 20px;font-weight:bold;cursor:pointer}
+    .ativo .sel{background:var(--laranja);color:#fff}
+    .barra-total{text-align:center;margin-top:26px;font-size:1.3rem;font-weight:bold;color:var(--ouro)}
+    .plano{max-width:380px;margin:0 auto;background:var(--painel);border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+    .plano .cab{text-align:center;padding:20px 10px;border-bottom:1px solid var(--borda)}
+    .plano .cab b{display:block;margin-bottom:6px}.plano .cab span{font-size:1.8rem;font-weight:bold;color:var(--ouro)}
+    .plano ul{list-style:none;margin:0;padding:18px 22px;font-size:.92rem}.plano li{padding:6px 0}
+    .plano li::before{content:"✓ ";color:var(--ouro);font-weight:bold}
+    .plano .botao{display:block;margin:0 22px 22px;width:calc(100% - 44px);text-align:center}
+    .form{max-width:480px;margin:0 auto;background:var(--painel);border:1px solid var(--borda);border-radius:10px;padding:24px}
+    label{display:block;margin:14px 0 4px;font-weight:bold;font-size:.9rem;color:var(--suave)}
+    input,select{width:100%;padding:11px;border-radius:6px;border:1px solid var(--borda);background:var(--fundo);color:var(--texto);font-size:1rem}
+    #resumo{margin-top:16px;padding:12px;background:var(--fundo);border-left:3px solid var(--laranja);border-radius:6px;font-size:.92rem}
+    #aviso{margin-top:16px;padding:12px;border-radius:6px;font-size:.95rem;display:none}
+    #aviso.erro{display:block;background:#3a1620;border:1px solid #7a2a3a}
+    #aviso.ok{display:block;background:#12301d;border:1px solid #25623a}
+    #aviso a{display:inline-block;margin-top:10px;background:#25d366;color:#000;font-weight:bold;padding:10px 16px;border-radius:6px;text-decoration:none}
+    .enviar{width:100%;margin-top:18px;padding:14px;border:0;border-radius:6px;background:#25d366;color:#000;font-size:1.1rem;font-weight:bold;cursor:pointer}
+    .enviar:disabled{opacity:.6;cursor:wait}
+    footer{border-top:1px solid var(--borda);color:var(--suave);text-align:center;padding:30px 20px}
+    .zap{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5);z-index:20}
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#inicio">BARBEARIA DO JOÃO</a>
+    <nav><a class="menu" href="#inicio">Início</a><a class="menu" href="#servicos">Serviços</a><a class="menu" href="#plano">Plano</a><a class="menu" href="#contato">Contato</a><a class="destaque" href="#agendar">Agendar</a></nav>
+  </header>
+  <section class="hero" id="inicio">
+    <h1>BARBEARIA DO JOÃO</h1><p>Excelência em cada detalhe do seu corte.</p>
+    <div class="botoes"><a class="botao" href="#servicos">Agendamento Online</a><a class="botao claro" href="#" onclick="zap('Olá! Vim pelo site e gostaria de um horário!');return false;">Agendamento WhatsApp</a></div>
+  </section>
+  <section class="secao" id="servicos"><div class="conteudo">
+    <h2>Serviços</h2><div class="catalogo" id="catalogo"></div><div class="barra-total" id="total">Total: R$ 0,00</div>
+    <div class="botoes"><a class="botao" href="#agendar">Continuar para o agendamento</a></div>
+  </div></section>
+  <section class="secao" id="plano" style="background:#0d1426"><div class="conteudo"><h2>Plano</h2>
+    <div class="plano"><div class="cab"><b>Corte ilimitado</b><span>R$ 75,00</span> /mês</div>
+      <ul><li>2 cortes no mês</li><li>1 sobrancelha no mês</li><li>Válido de segunda a sábado</li></ul>
+      <a class="botao" href="#" onclick="assinar();return false;">Assinar agora</a>
+    </div>
+  </div></section>
+  <section class="secao" id="agendar"><div class="conteudo"><h2>Agendar horário</h2><div class="form">
+    <label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Digite seu nome" autocomplete="name">
+    <label for="telefone">Seu telefone com DDD</label><input id="telefone" type="tel" placeholder="(67) 99999-9999" autocomplete="tel">
+    <label for="dia">Dia</label><input id="dia" type="date">
+    <label for="hora">Horário</label><select id="hora"><option value="">Escolha o dia primeiro</option></select>
+    <div id="resumo"></div><div id="aviso"></div>
+    <button class="enviar" id="enviar" onclick="agendar()">Confirmar agendamento</button>
+  </div></div></section>
+  <footer id="contato"><p>Endereço da barbearia</p><p>Seg a Sáb, 8h às 18h30</p></footer>
+  <a class="zap" href="#" onclick="zap('Olá! Vim pelo site e gostaria de um horário!');return false;">💬</a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Chave pública (Publishable Key). Nunca coloque a Secret Key no site.
+    const SUPABASE_URL = "https://erjsoaqshueruxnfncix.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9JE59nHQ2X4AvD_yz9_Bwg_zlDSqFVm";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const NUMERO = "556798074260";
+    const servicos = [
+      {nome:"Corte completo + Degradê (Tesoura)",desc:"Corte na tesoura com degradê",preco:35,foto:"corte-tesoura.jpg"},
+      {nome:"Corte completo + Degradê (Máquina)",desc:"Corte na máquina com acabamento",preco:30,foto:"corte-maquina.jpg"},
+      {nome:"Disfarçado (somente dos lados)",desc:"Somente dos lados, degradê",preco:20,foto:"disfarce.jpg"},
+      {nome:"Barba",desc:"Alinhamento e acabamento",preco:20,foto:"barba.jpg"},
+      {nome:"Sobrancelha",desc:"Design na navalha",preco:15,foto:"sobrancelha.jpg"}
+    ];
+    let selecionados = {};
+    const $ = id => document.getElementById(id);
+    const din = v => "R$ " + v.toFixed(2).replace(".",",");
+    function zap(msg){window.open("https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg),"_blank")}
+    function hojeStr(){const d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+    function br(dia){const p=dia.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+    function assinar(){zap("Olá! Tenho interesse no plano Corte ilimitado (R$ 75,00/mês).")}
+    function escolhidos(){const itens=servicos.filter((s,i)=>selecionados[i]);return {itens,nomes:itens.map(s=>s.nome),total:itens.reduce((n,s)=>n+s.preco,0)}}
+    function desenhar(){
+      $("catalogo").innerHTML=servicos.map((s,i)=>`<div class="card ${selecionados[i]?"ativo":""}" onclick="alternar(${i})">
+        <div class="foto" style="background-image:url('img/${s.foto}')"></div><div class="info"><b>${s.nome}</b><small>${s.desc}</small>
+        <span class="preco">${din(s.preco)}</span><button class="sel">${selecionados[i]?"Selecionado ✓":"Selecionar"}</button></div></div>`).join("");
+      const e=escolhidos();$("total").textContent="Total: "+din(e.total);
+      $("resumo").innerHTML=e.nomes.length?"<b>Serviços:</b> "+e.nomes.join(", ")+"<br><b>Total:</b> "+din(e.total):"Nenhum serviço selecionado. Escolha acima em Serviços.";
+    }
+    function alternar(i){selecionados[i]=!selecionados[i];desenhar()}
+    function aviso(msg,ok=false){const a=$("aviso");a.className=ok?"ok":"erro";a.textContent=msg}
+    const HORARIOS=[];
+    for(let h=8;h<18;h++){const hh=(h<10?"0":"")+h;HORARIOS.push(hh+":00",hh+":30")}
+    HORARIOS.push("18:00","18:30");
+    function carregarHorarios(){
+      const dia=$("dia").value,s=$("hora");
+      if(!dia){s.innerHTML='<option value="">Escolha o dia primeiro</option>';return}
+      const data=new Date(dia+"T12:00:00");
+      if(data.getDay()===0){s.innerHTML='<option value="">A barbearia não abre aos domingos</option>';return}
+      let lista=HORARIOS.slice();
+      if(dia===hojeStr()){const agora=new Date(),min=agora.getHours()*60+agora.getMinutes();lista=lista.filter(x=>{const p=x.split(":");return Number(p[0])*60+Number(p[1])>min})}
+      s.innerHTML=lista.length?lista.map(x=>`<option value="${x}">${x}</option>`).join(""):'<option value="">Sem horários disponíveis neste dia</option>';
+    }
+    async function agendar(){
+      const nome=$("nome").value.trim(),telefone=$("telefone").value.replace(/\D/g,""),dia=$("dia").value,hora=$("hora").value,e=escolhidos(),botao=$("enviar");
+      if(!e.itens.length){aviso("Escolha pelo menos um serviço.");location.hash="servicos";return}
+      if(nome.length<2||telefone.length<10||!dia||!hora){aviso("Preencha nome, telefone com DDD, dia e horário.");return}
+      if(new Date(dia+"T12:00:00").getDay()===0||dia<hojeStr()){aviso("Escolha uma data válida, de segunda a sábado.");return}
+      if(dia===hojeStr()){const p=hora.split(":");if(Number(p[0])*60+Number(p[1])<=new Date().getHours()*60+new Date().getMinutes()){aviso("Esse horário já passou. Escolha outro.");return}}
+      botao.disabled=true;botao.textContent="Salvando agendamento...";
+      try{
+        // A gravação depende das políticas e restrições já configuradas no Supabase.
+        const {data:cliente,error:erroCliente}=await supabaseClient.from("customers")
+          .upsert({name:nome,phone:telefone},{onConflict:"phone"}).select("id").single();
+        if(erroCliente)throw new Error("Não foi possível registrar o cliente: "+erroCliente.message);
+        const {data:agendamento,error:erroAgendamento}=await supabaseClient.from("bookings")
+          .insert({customer_profile_id:cliente.id,appointment_date:dia,appointment_time:hora,status:"pending"})
+          .select("id").single();
+        if(erroAgendamento)throw new Error("Cliente registrado, mas o agendamento não foi salvo. O banco ainda precisa liberar a gravação de agendamentos: "+erroAgendamento.message);
+        const {data:listaServicos,error:erroServicos}=await supabaseClient.from("services")
+          .select("id,name,price").eq("active",true);
+        if(erroServicos)throw new Error("Agendamento criado, mas não consegui associar os serviços: "+erroServicos.message);
+        const itens=[];
+        for(const item of e.itens){
+          const db=listaServicos.find(x=>x.name===item.nome);
+          if(!db)throw new Error("Agendamento criado, mas o serviço '"+item.nome+"' não foi encontrado na tabela services. É necessário alinhar os serviços do banco.");
+          itens.push({booking_id:agendamento.id,service_id:db.id});
+        }
+        const {error:erroItens}=await supabaseClient.from("booking_services").insert(itens);
+        if(erroItens)throw new Error("Agendamento criado, mas os serviços não foram associados: "+erroItens.message);
+        const msg="Olá! Meu agendamento foi registrado no site.\\n\\nNome: "+nome+"\\nTelefone: "+telefone+"\\nDia: "+br(dia)+"\\nHorário: "+hora+"\\n\\nServiços:\\n- "+e.nomes.join("\\n- ")+"\\nTotal: "+din(e.total)+"\\nCódigo: "+agendamento.id+"\\n\\nPode confirmar, por favor?";
+        aviso("Agendamento gravado no banco. Abra o WhatsApp para enviar os detalhes e combinar a confirmação.",true);
+        const link="https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg);
+        const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener";a.textContent="Enviar detalhes pelo WhatsApp";$("aviso").appendChild(document.createElement("br"));$("aviso").appendChild(a);
+        window.open(link,"_blank");
+      }catch(err){console.error(err);aviso(err.message||"Falha ao salvar. Nenhuma confirmação foi enviada.");}
+      finally{botao.disabled=false;botao.textContent="Confirmar agendamento"}
+    }
+    function iniciarSite(){$("dia").min=hojeStr();$("dia").addEventListener("change",carregarHorarios);desenhar()}
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciarSite);else iniciarSite();
+  </script>
+</body>
+</html>
