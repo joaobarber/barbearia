@@ -16,16 +16,16 @@
     .topo nav a.destaque { background: var(--laranja); color: #fff; padding: 8px 14px; border-radius: 5px; }
     @media (max-width: 700px) { .topo nav a.menu { display: none; } }
 
-    .hero { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(#0f1830, #0a0f1c); }
+    .hero { min-height: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 34px 20px 20px; background: linear-gradient(#0f1830, #0a0f1c); }
     .hero h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 9vw, 5rem); letter-spacing: .06em; color: var(--ouro); margin: 0; }
     .hero p { color: var(--suave); margin: 10px 0 0; }
     .botoes { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
     .botao { background: var(--laranja); color: #fff; border: 0; padding: 12px 22px; border-radius: 6px; font-weight: bold; font-size: 1rem; cursor: pointer; text-decoration: none; }
     .botao.claro { background: transparent; border: 1px solid var(--ouro); color: var(--ouro); }
 
-    .secao { padding: 50px 20px; }
+    .secao { padding: 26px 20px; }
     .conteudo { max-width: 1100px; margin: 0 auto; }
-    h2 { text-align: center; font-family: Georgia, serif; font-size: 2rem; margin: 0 0 28px; color: var(--ouro); }
+    h2 { text-align: center; font-family: Georgia, serif; font-size: 2rem; margin: 0 0 20px; color: var(--ouro); }
 
     .catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
     .card { background: var(--painel); border: 2px solid var(--borda); border-radius: 10px; overflow: hidden; cursor: pointer; transition: .15s; display: flex; flex-direction: column; }
@@ -89,7 +89,13 @@
   <section class="secao" id="servicos">
     <div class="conteudo">
       <h2>Serviços</h2>
-      <div class="catalogo" id="catalogo"></div>
+      <div class="catalogo" id="catalogo">
+        <div class="card" onclick="alternar(0)"><div class="foto" style="background-image:url('img/corte-tesoura.jpg')"></div><div class="info"><b>Corte completo + Degradê (Tesoura)</b><small>Corte na tesoura com degradê</small><span class="preco">R$ 35,00</span><button class="sel">Selecionar</button></div></div>
+        <div class="card" onclick="alternar(1)"><div class="foto" style="background-image:url('img/corte-maquina.jpg')"></div><div class="info"><b>Corte completo + Degradê (Máquina)</b><small>Corte na máquina com acabamento</small><span class="preco">R$ 30,00</span><button class="sel">Selecionar</button></div></div>
+        <div class="card" onclick="alternar(2)"><div class="foto" style="background-image:url('img/disfarce.jpg')"></div><div class="info"><b>Disfarçado (somente dos lados)</b><small>Somente dos lados, degradê</small><span class="preco">R$ 20,00</span><button class="sel">Selecionar</button></div></div>
+        <div class="card" onclick="alternar(3)"><div class="foto" style="background-image:url('img/barba.jpg')"></div><div class="info"><b>Barba</b><small>Alinhamento e acabamento</small><span class="preco">R$ 20,00</span><button class="sel">Selecionar</button></div></div>
+        <div class="card" onclick="alternar(4)"><div class="foto" style="background-image:url('img/sobrancelha.jpg')"></div><div class="info"><b>Sobrancelha</b><small>Design na navalha</small><span class="preco">R$ 15,00</span><button class="sel">Selecionar</button></div></div>
+      </div>
       <div class="barra-total" id="total">Total: R$ 0,00</div>
       <div class="botoes"><a class="botao" href="#agendar">Continuar para o agendamento</a></div>
     </div>
@@ -99,10 +105,10 @@
     <div class="conteudo">
       <h2>Plano</h2>
       <div class="plano">
-        <div class="cab"><b>Corte ilimitado</b><span>R$ 79,90</span> /mês</div>
+        <div class="cab"><b>Corte ilimitado</b><span>R$ 75,00</span> /mês</div>
         <ul>
-          <li>Corte quantas vezes quiser no mês</li>
-          <li>10% de desconto em produtos</li>
+          <li>2 cortes no mês</li>
+          <li>1 sobrancelha no mês</li>
           <li>Válido de segunda a sábado</li>
         </ul>
         <a class="botao" href="#" onclick="assinar(); return false;">Assinar agora</a>
@@ -134,7 +140,7 @@
 
   <footer id="contato">
     <p>Endereço da barbearia</p>
-    <p>Seg a Sáb, 7h às 22h</p>
+    <p>Seg a Sáb, 8h às 18h30</p>
   </footer>
 
   <a class="zap" href="#" onclick="zap('Olá! Vim pelo site e gostaria de um horário!'); return false;">💬</a>
@@ -143,11 +149,11 @@
     var NUMERO = "556798074260";
 
     var servicos = [
-      { nome: "Corte completo + Degradê (Tesoura)", desc: "Corte na tesoura com degradê", preco: 30, foto: "corte-tesoura.jpg" },
+      { nome: "Corte completo + Degradê (Tesoura)", desc: "Corte na tesoura com degradê", preco: 35, foto: "corte-tesoura.jpg" },
       { nome: "Corte completo + Degradê (Máquina)", desc: "Corte na máquina com acabamento", preco: 30, foto: "corte-maquina.jpg" },
-      { nome: "Disfarçado (somente Degradê)", desc: "Só os lados, degradê", preco: 20, foto: "disfarce.jpg" },
+      { nome: "Disfarçado (somente dos lados)", desc: "Somente dos lados, degradê", preco: 20, foto: "disfarce.jpg" },
       { nome: "Barba", desc: "Alinhamento e acabamento", preco: 20, foto: "barba.jpg" },
-      { nome: "Sobrancelha", desc: "Design na navalha", preco: 10, foto: "sobrancelha.jpg" }
+      { nome: "Sobrancelha", desc: "Design na navalha", preco: 15, foto: "sobrancelha.jpg" }
     ];
     var sel = {};
 
@@ -161,7 +167,7 @@
     function br(dia) { var p = dia.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
 
     function assinar() {
-      zap("Olá! Tenho interesse no plano Corte ilimitado (R$ 79,90/mês).");
+      zap("Olá! Tenho interesse no plano Corte ilimitado (R$ 75,00/mês).");
     }
 
     function escolhidos() {
@@ -208,12 +214,13 @@
     }
 
     var HORARIOS = [];
-    for (var h = 7; h < 22; h++) {
+    for (var h = 8; h < 18; h++) {
       var hh = (h < 10 ? "0" : "") + h;
       HORARIOS.push(hh + ":00");
       HORARIOS.push(hh + ":30");
     }
-    HORARIOS.push("22:00");
+    HORARIOS.push("18:00");
+    HORARIOS.push("18:30");
 
     function carregarHorarios() {
       var dia = $("dia").value;
@@ -253,9 +260,22 @@
       window.open(link, "_blank");
     }
 
-    $("dia").min = hojeStr();
-    $("dia").addEventListener("change", carregarHorarios);
-    desenhar();
+    function iniciarSite() {
+      try {
+        $("dia").min = hojeStr();
+        $("dia").addEventListener("change", carregarHorarios);
+        desenhar();
+      } catch (erro) {
+        console.error("Erro ao carregar os serviços:", erro);
+        $("catalogo").innerHTML = "<p>Não foi possível carregar os serviços. Atualize a página ou confira o arquivo.</p>";
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarSite);
+    } else {
+      iniciarSite();
+    }
   </script>
 </body>
 </html>
