@@ -141,7 +141,15 @@ function desenhar(){
 function alternar(i){selecionados[i]=!selecionados[i];desenhar()}
 function aviso(msg,ok=false){const a=$("aviso");a.className=ok?"ok":"erro";a.textContent=msg}
 function avisoLogin(msg,ok=false){const a=$("avisoLogin");a.className=ok?"ok":"erro";a.textContent=msg}
-function telefoneLimpo(v){return v.replace(/\D/g,"")}
+
+function telefoneLimpo(v) {
+  let limpo = v.replace(/\D/g, "");
+  if (limpo.length >= 12 && limpo.startsWith("55")) {
+    limpo = limpo.substring(2);
+  }
+  return limpo;
+}
+
 async function entrar(event){
  event.preventDefault();
  const nome=$("loginNome").value.trim(),telefone=telefoneLimpo($("loginTelefone").value),btn=$("entrarBtn");
